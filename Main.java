@@ -3,14 +3,12 @@ package school.management.system;
 import java.util.ArrayList;
 import java.util.List;
 
-import school.management.Teacher;
-
 public class Main {
-    public static void main(String[] args){
-        Teacher ticoh = new Teacher(1,"Ticoh",500);
-        Teacher naku = new Teacher(5,"Naku", 1000);
-        Teacher kenny = new Teacher(7,"Kenny", 800);
-        Teacher givauhn = new Teacher(9,"Givauhn", 1100);
+    public static void main(String[] args) {
+        Teacher ticoh = new Teacher(1, "Ticoh", 500);
+        Teacher naku = new Teacher(5, "Naku", 1000);
+        Teacher kenny = new Teacher(7, "Kenny", 800);
+        Teacher givauhn = new Teacher(9, "Givauhn", 1100);
 
         List<Teacher> teacherList = new ArrayList<>();
         teacherList.add(ticoh);
@@ -27,30 +25,25 @@ public class Main {
         studentList.add(rakeem);
         studentList.add(tremane);
 
-        
-        School ghs = new School(teacherList,studentList);
+        School ghs = new School(teacherList, studentList);
 
-        // new teacher wants to be add
+        // New teacher to be added.
         Teacher mark = new Teacher(11, "Mark", 2000);
-
-        //add a teacher
         ghs.addTeacher(mark);
 
-        // make student pay fees
+        // Make students pay fees.
         jerome.payFees(5000);
         rakeem.payFees(10000);
-        System.out.println("GHS has earned $ "+ ghs.totalMoneyEarned());
+        System.out.println("GHS has earned $" + ghs.getTotalMoneyEarned());
 
         System.out.println("-----MAKING SCHOOL PAY SALARY-----");
         ticoh.receiveSalary(ticoh.getSalary());
-        System.out.println("GHS has spent for salary to " + ticoh.getName() +" and now has $ " + ghs.getTotalMoneyEarned());
+        System.out.println(
+                "GHS paid salary to " + ticoh.getName() + " and now has $" + ghs.getTotalMoneyEarned());
 
         System.out.println(rakeem);
 
         naku.receiveSalary(naku.getSalary());
-
         System.out.println(naku);
-
     }
-    
 }

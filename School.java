@@ -2,106 +2,65 @@ package school.management.system;
 
 import java.util.List;
 
-import school.management.Teacher;
-
 /**
- * created by ticoh dallo
- * many teachers, any students
+ * Created by Ticoh Dallo.
+ * School keeps track of teachers, students and finances.
  */
-
 public class School {
 
-    private List<Teacher> teachers;
-    private List<Student> students;
+    private final List<Teacher> teachers;
+    private final List<Student> students;
     private static int totalMoneyEarned;
     private static int totalMoneySpent;
 
     /**
-     * new school object is created.
+     * Creates a new school object.
+     *
      * @param teachers list of teachers in the school.
-     * @param students lists of students int the school.
+     * @param students list of students in the school.
      */
-
-    public School (List<Teacher> teachers, List<Student> students){
+    public School(List<Teacher> teachers, List<Student> students) {
         this.teachers = teachers;
         this.students = students;
-        totalMoneyEarned=0;
-        totalMoneySpent=0;
+        totalMoneyEarned = 0;
+        totalMoneySpent = 0;
     }
-    /**
-     * 
-     * @return the list of teachers int the school.
-     */
 
-    public List<Teacher> getTeachers(){
+    public List<Teacher> getTeachers() {
         return teachers;
     }
 
-    /**
-     * Adds a teacher to the school
-     * @param teacher the teacher to be added
-     */
-
-    public void addTeacher(Teacher teacher){
+    public void addTeacher(Teacher teacher) {
         teachers.add(teacher);
     }
 
-    /**
-     * 
-     * @return the list of students in the school.
-     */
-
-    public List<Student> getStudents(){
+    public List<Student> getStudents() {
         return students;
     }
-
-    /**
-     * adds a student to the school
-     * @param student the student to be added
-     */
 
     public void addStudent(Student student) {
         students.add(student);
     }
 
-    /**
-     * 
-     * @return the total money earned by the school.
-     */
-
-    public int totalMoneyEarned(){
+    public int getTotalMoneyEarned() {
         return totalMoneyEarned;
     }
 
-    /**
-     * Adds to total monwy earned by the school.
-     * @param MoneyEarned money that is supposed to be added.
-     */
-    public static void updateTotalMoneyEarned(int MoneyEarned){
-        totalMoneyEarned += MoneyEarned;
-    }
-
-    /**
-     * 
-     * @return the tota; money spent by the school
-     */
-
-    public int getTotalMoneySpent(){
+    public int getTotalMoneySpent() {
         return totalMoneySpent;
     }
+
+    public static void updateTotalMoneyEarned(int moneyEarned) {
+        totalMoneyEarned += moneyEarned;
+    }
+
     /**
-     * update the money that is spent by the school which
-     * is the salary given by the school to its teachers.
-     * @param MoneySpent the money
+     * Updates money spent and reduces available money accordingly.
+     *
+     * @param moneySpent salary/expenses paid by the school.
      */
-
-    public static void updateTotalMoneySpent(int moneySpent){
-        totalMoneyEarned = moneySpent;
+    public static void updateTotalMoneySpent(int moneySpent) {
+        totalMoneySpent += moneySpent;
+        totalMoneyEarned -= moneySpent;
     }
-    public String getTotalMoneyEarned() {
-        return null;
-    }
-
-
-    
 }
